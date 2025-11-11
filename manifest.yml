@@ -1,0 +1,67 @@
+modules:
+  jira:issueGlance:
+    - key: pr-gate-glance
+      title: Hodor
+      label: Hodor
+      description: Visual PR status and CI for this issue
+      icon: resources:pr-gate-ui:/assets/logo.png
+      resource: pr-gate-ui
+      resolver:
+        function: backend
+
+  jira:adminPage:
+    - key: pr-gate-admin
+      title: Hodor – Settings
+      icon: resources:pr-gate-ui:/assets/logo.png
+      resource: pr-gate-ui
+      resolver:
+        function: backend
+
+  jira:workflowValidator:
+    - key: pr-gate-validator
+      name: Hodor Validator
+      description: Blocks transition if PR rules aren't met
+      function: backend
+
+  webtrigger:
+    - key: github-webhook
+      function: webtrigger-handler
+      response:
+        type: dynamic
+    - key: github-callback
+      function: webtrigger-handler
+      response:
+        type: dynamic
+
+  function:
+    - key: backend
+      handler: index.handler
+    - key: webtrigger-handler
+      handler: index.webtriggerHandler
+
+resources:
+  - key: pr-gate-ui
+    path: static/hello-world/build
+    tunnel:
+      port: 3000
+
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/2a3a778e-c85f-4e52-9ca9-97ff6af9c067
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - https://api.github.com
+  content:
+    styles:
+      - unsafe-inline
