@@ -1,0 +1,75 @@
+body {
+  font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+}
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+}
+button {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  background: #111827;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.secondary {
+  background: #fff;
+  color: #111827;
+}
+.muted {
+  color: #6b7280;
+  font-size: 12px;
+}
+.badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.ok {
+  color: #0a0;
+}
+.err {
+  color: #b00;
+}
+.spacer {
+  height: 16px;
+}
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
